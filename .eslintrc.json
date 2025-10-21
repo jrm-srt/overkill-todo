@@ -1,0 +1,196 @@
+{
+  "root": true,
+  "extends": [
+    "prettier"
+  ],
+  "plugins": [
+    "prettier"
+  ],
+  "ignorePatterns": [
+    "projects/**/*"
+  ],
+  "overrides": [
+    {
+      "files": [
+        "*.ts"
+      ],
+      "extends": [
+        "plugin:@angular-eslint/recommended",
+        "plugin:@angular-eslint/template/process-inline-templates",
+        "plugin:jsdoc/recommended",
+        "plugin:prettier/recommended"
+      ],
+      "rules": {
+        "@angular-eslint/component-selector": [
+          "error",
+          {
+            "type": "element",
+            "prefix": "app",
+            "style": "kebab-case"
+          }
+        ],
+        "@angular-eslint/directive-selector": [
+          "error",
+          {
+            "type": "attribute",
+            "prefix": "app",
+            "style": "camelCase"
+          }
+        ],
+        "@typescript-eslint/method-signature-style": [
+          "error",
+          "property"
+        ],
+        "@typescript-eslint/no-shadow": [
+          "error"
+        ],
+        "@typescript-eslint/naming-convention": [
+          "error",
+          {
+            "selector": "objectLiteralProperty",
+            "leadingUnderscore": "allow",
+            "format": [
+              "camelCase",
+              "PascalCase",
+              "snake_case",
+              "UPPER_CASE"
+            ]
+          }
+        ],
+        "@typescript-eslint/no-explicit-any": "error",
+        "@typescript-eslint/no-unused-vars": [
+          "error",
+          {
+            "argsIgnorePattern": "^_",
+            "varsIgnorePattern": "^_",
+            "ignoreRestSiblings": true
+          }
+        ],
+        "import/no-deprecated": "off",
+        "import/no-named-as-default-member": "off",
+        "import/no-unresolved": "error",
+        "import/no-duplicates": "error",
+        "import/order": [
+          "error",
+          {
+            "groups": [
+              [
+                "external",
+                "builtin",
+                "type"
+              ],
+              [
+                "internal"
+              ],
+              [
+                "index",
+                "parent",
+                "sibling"
+              ],
+              [
+                "object"
+              ]
+            ],
+            "pathGroups": [
+              {
+                "pattern": "@shared/*",
+                "group": "internal"
+              },
+              {
+                "pattern": "@app/*",
+                "group": "internal"
+              },
+              {
+                "pattern": "@mocks/*",
+                "group": "internal",
+                "position": "after"
+              }
+            ],
+            "newlines-between": "always",
+            "alphabetize": {
+              "order": "asc"
+            }
+          }
+        ],
+        "indent": "off",
+        "jsdoc/no-types": "off",
+        "max-len": [
+          "error",
+          {
+            "code": 140,
+            "tabWidth": 2,
+            "ignoreRegExpLiterals": true,
+            "ignoreTemplateLiterals": true,
+            "ignoreUrls": true
+          }
+        ],
+        "no-use-before-define": "error",
+        "prettier/prettier": [
+          "error"
+        ],
+        "no-shadow": "off",
+        "no-case-declarations": "off",
+        "no-console": [
+          "warn",
+          {}
+        ],
+        "no-empty-function": [
+          "error",
+          {
+            "allow": [
+              "constructors",
+              "arrowFunctions"
+            ]
+          }
+        ],
+        "no-underscore-dangle": "off",
+        "quotes": [
+          "error",
+          "single",
+          {
+            "avoidEscape": true,
+            "allowTemplateLiterals": true
+          }
+        ]
+      },
+      "settings": {
+        "import/internal-regex": [
+          "^\\@(mocks|env|shared|app)/"
+        ],
+        "import/parsers": {
+          "@typescript-eslint/parser": [
+            ".ts",
+            ".tsx"
+          ]
+        },
+        "import/resolver": {
+          "typescript": {
+            "alwaysTryTypes": true,
+            "project": "tsconfig.json"
+          }
+        }
+      }
+    },
+    {
+      "files": [
+        "*.html"
+      ],
+      "extends": [
+        "plugin:@angular-eslint/template/recommended",
+        "plugin:@angular-eslint/eslint-plugin-template/recommended",
+        "plugin:prettier/recommended"
+      ],
+      "parser": "@angular-eslint/template-parser",
+      "rules": {
+        "@angular-eslint/template/i18n": "off",
+        "@angular-eslint/template/prefer-control-flow": "error",
+        "prettier/prettier": [
+          "error",
+          {
+            "parser": "angular"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+mat-toolbar {
+  background-color: var(--mat-sys-primary-container);
+  display: flex;
+  gap: 0.5rem;
+}
+
+a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
